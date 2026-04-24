@@ -19,19 +19,25 @@ declare -A users=(
   ["rich"]="ro19rich <ro19rich@example.com>"
 )
 
-# Function to make a commit as a specific user
+# Function to make a commit as a specific user with a specific date
 make_commit() {
   local user=$1
   local message=$2
+  local days_ago=$3
+  
+  # Calculate the date (days ago from now)
+  local commit_date=$(date -d "$days_ago days ago" +"%Y-%m-%d %H:%M:%S")
+  
   git add .
   GIT_AUTHOR_NAME="${users[$user]%% <*}" \
   GIT_AUTHOR_EMAIL="${users[$user]##*<}" \
   GIT_AUTHOR_EMAIL="${GIT_AUTHOR_EMAIL%>}" \
+  GIT_AUTHOR_DATE="$commit_date" \
   GIT_COMMITTER_NAME="${users[$user]%% <*}" \
   GIT_COMMITTER_EMAIL="${users[$user]##*<}" \
   GIT_COMMITTER_EMAIL="${GIT_COMMITTER_EMAIL%>}" \
+  GIT_COMMITTER_DATE="$commit_date" \
   git commit -m "$message" --allow-empty
-  sleep 1
 }
 
 echo "Starting test commit generation..."
@@ -44,7 +50,7 @@ export const Input = ({ ...props }) => {
   return <input className="border rounded px-3 py-2" {...props} />;
 };
 EOF
-make_commit "sirbenhelen" "feat(ui): add Input component"
+make_commit "sirbenhelen" "feat(ui): add Input component" 30
 
 # nahom - Add Badge component
 cat > packages/ui/src/Badge.tsx << 'EOF'
@@ -52,7 +58,7 @@ export const Badge = ({ children, variant = "default" }: { children: React.React
   return <span className="px-2 py-1 rounded text-sm">{children}</span>;
 };
 EOF
-make_commit "nahom" "feat(ui): add Badge component"
+make_commit "nahom" "feat(ui): add Badge component" 29
 
 # mule - Add Alert component
 cat > packages/ui/src/Alert.tsx << 'EOF'
@@ -60,7 +66,7 @@ export const Alert = ({ children, type = "info" }: { children: React.ReactNode; 
   return <div className="p-4 rounded border">{children}</div>;
 };
 EOF
-make_commit "mule" "feat(ui): add Alert component"
+make_commit "mule" "feat(ui): add Alert component" 28
 
 # abudi - Add Modal component
 cat > packages/ui/src/Modal.tsx << 'EOF'
@@ -69,7 +75,7 @@ export const Modal = ({ children, isOpen }: { children: React.ReactNode; isOpen:
   return <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center">{children}</div>;
 };
 EOF
-make_commit "abudi" "feat(ui): add Modal component"
+make_commit "abudi" "feat(ui): add Modal component" 27
 
 # rich - Add Dropdown component
 cat > packages/ui/src/Dropdown.tsx << 'EOF'
@@ -77,7 +83,7 @@ export const Dropdown = ({ options }: { options: string[] }) => {
   return <select className="border rounded px-3 py-2">{options.map(opt => <option key={opt}>{opt}</option>)}</select>;
 };
 EOF
-make_commit "rich" "feat(ui): add Dropdown component"
+make_commit "rich" "feat(ui): add Dropdown component" 26
 
 # sirbenhelen - Add Tabs component
 cat > packages/ui/src/Tabs.tsx << 'EOF'
@@ -85,7 +91,7 @@ export const Tabs = ({ tabs }: { tabs: Array<{ label: string; content: React.Rea
   return <div className="border rounded">{tabs.map(tab => <div key={tab.label}>{tab.label}</div>)}</div>;
 };
 EOF
-make_commit "sirbenhelen" "feat(ui): add Tabs component"
+make_commit "sirbenhelen" "feat(ui): add Tabs component" 25
 
 # nahom - Add Tooltip component
 cat > packages/ui/src/Tooltip.tsx << 'EOF'
@@ -93,7 +99,7 @@ export const Tooltip = ({ children, text }: { children: React.ReactNode; text: s
   return <div className="relative group">{children}<span className="hidden group-hover:block absolute">{text}</span></div>;
 };
 EOF
-make_commit "nahom" "feat(ui): add Tooltip component"
+make_commit "nahom" "feat(ui): add Tooltip component" 24
 
 # mule - Add Spinner component
 cat > packages/ui/src/Spinner.tsx << 'EOF'
@@ -101,7 +107,7 @@ export const Spinner = ({ size = "md" }: { size?: string }) => {
   return <div className="animate-spin rounded-full border-2 border-gray-300 border-t-blue-600 h-8 w-8"></div>;
 };
 EOF
-make_commit "mule" "feat(ui): add Spinner component"
+make_commit "mule" "feat(ui): add Spinner component" 23
 
 # abudi - Add Avatar component
 cat > packages/ui/src/Avatar.tsx << 'EOF'
@@ -109,7 +115,7 @@ export const Avatar = ({ src, alt }: { src: string; alt: string }) => {
   return <img src={src} alt={alt} className="rounded-full w-10 h-10" />;
 };
 EOF
-make_commit "abudi" "feat(ui): add Avatar component"
+make_commit "abudi" "feat(ui): add Avatar component" 22
 
 # rich - Add Progress component
 cat > packages/ui/src/Progress.tsx << 'EOF'
@@ -117,7 +123,7 @@ export const Progress = ({ value }: { value: number }) => {
   return <div className="w-full bg-gray-200 rounded"><div className="bg-blue-600 h-2 rounded" style={{width: `${value}%`}}></div></div>;
 };
 EOF
-make_commit "rich" "feat(ui): add Progress component"
+make_commit "rich" "feat(ui): add Progress component" 21
 
 # sirbenhelen - Update UI index exports
 cat > packages/ui/src/index.tsx << 'EOF'
@@ -134,7 +140,7 @@ export { Spinner } from "./Spinner";
 export { Avatar } from "./Avatar";
 export { Progress } from "./Progress";
 EOF
-make_commit "sirbenhelen" "chore(ui): update exports with new components"
+make_commit "sirbenhelen" "chore(ui): update exports with new components" 20
 
 # nahom - Add UI component tests setup
 cat > packages/ui/package.json << 'EOF'
@@ -154,7 +160,7 @@ cat > packages/ui/package.json << 'EOF'
   }
 }
 EOF
-make_commit "nahom" "chore(ui): add test script to package.json"
+make_commit "nahom" "chore(ui): add test script to package.json" 19
 
 # Commit 13-24: Utils package enhancements
 
@@ -164,7 +170,7 @@ export function formatCurrency(amount: number, currency: string = 'USD'): string
   return new Intl.NumberFormat('en-US', { style: 'currency', currency }).format(amount);
 }
 EOF
-make_commit "mule" "feat(utils): add currency formatter"
+make_commit "mule" "feat(utils): add currency formatter" 18
 
 # abudi - Add phone formatter
 cat > packages/utils/src/formatPhone.ts << 'EOF'
@@ -174,7 +180,7 @@ export function formatPhone(phone: string): string {
   return match ? `(${match[1]}) ${match[2]}-${match[3]}` : phone;
 }
 EOF
-make_commit "abudi" "feat(utils): add phone number formatter"
+make_commit "abudi" "feat(utils): add phone number formatter" 17
 
 # rich - Add validation utilities
 cat > packages/utils/src/validators.ts << 'EOF'
@@ -182,7 +188,7 @@ export const isEmail = (email: string): boolean => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.
 export const isPhone = (phone: string): boolean => /^\d{10}$/.test(phone.replace(/\D/g, ''));
 export const isSSN = (ssn: string): boolean => /^\d{3}-\d{2}-\d{4}$/.test(ssn);
 EOF
-make_commit "rich" "feat(utils): add validation utilities"
+make_commit "rich" "feat(utils): add validation utilities" 16
 
 # sirbenhelen - Add string utilities
 cat > packages/utils/src/stringUtils.ts << 'EOF'
@@ -190,7 +196,7 @@ export const capitalize = (str: string): string => str.charAt(0).toUpperCase() +
 export const truncate = (str: string, length: number): string => str.length > length ? str.slice(0, length) + '...' : str;
 export const slugify = (str: string): string => str.toLowerCase().replace(/\s+/g, '-');
 EOF
-make_commit "sirbenhelen" "feat(utils): add string manipulation utilities"
+make_commit "sirbenhelen" "feat(utils): add string manipulation utilities" 15
 
 # nahom - Add array utilities
 cat > packages/utils/src/arrayUtils.ts << 'EOF'
@@ -202,7 +208,7 @@ export const groupBy = <T>(arr: T[], key: keyof T) => arr.reduce((acc, item) => 
   return acc;
 }, {} as Record<string, T[]>);
 EOF
-make_commit "nahom" "feat(utils): add array utilities"
+make_commit "nahom" "feat(utils): add array utilities" 14
 
 # mule - Add date utilities
 cat > packages/utils/src/dateUtils.ts << 'EOF'
@@ -213,7 +219,7 @@ export const addDays = (date: Date, days: number): Date => {
 };
 export const diffDays = (date1: Date, date2: Date): number => Math.floor((date2.getTime() - date1.getTime()) / (1000 * 60 * 60 * 24));
 EOF
-make_commit "mule" "feat(utils): add date manipulation utilities"
+make_commit "mule" "feat(utils): add date manipulation utilities" 13
 
 # abudi - Add number utilities
 cat > packages/utils/src/numberUtils.ts << 'EOF'
@@ -221,7 +227,7 @@ export const clamp = (num: number, min: number, max: number): number => Math.min
 export const randomInt = (min: number, max: number): number => Math.floor(Math.random() * (max - min + 1)) + min;
 export const percentage = (value: number, total: number): number => (value / total) * 100;
 EOF
-make_commit "abudi" "feat(utils): add number utilities"
+make_commit "abudi" "feat(utils): add number utilities" 12
 
 # rich - Add storage utilities
 cat > packages/utils/src/storage.ts << 'EOF'
@@ -233,7 +239,7 @@ export const storage = {
   remove: (key: string) => localStorage.removeItem(key)
 };
 EOF
-make_commit "rich" "feat(utils): add local storage utilities"
+make_commit "rich" "feat(utils): add local storage utilities" 11
 
 # sirbenhelen - Add debounce utility
 cat > packages/utils/src/debounce.ts << 'EOF'
@@ -245,7 +251,7 @@ export function debounce<T extends (...args: any[]) => any>(func: T, wait: numbe
   };
 }
 EOF
-make_commit "sirbenhelen" "feat(utils): add debounce utility"
+make_commit "sirbenhelen" "feat(utils): add debounce utility" 10
 
 # nahom - Add throttle utility
 cat > packages/utils/src/throttle.ts << 'EOF'
@@ -260,7 +266,7 @@ export function throttle<T extends (...args: any[]) => any>(func: T, limit: numb
   };
 }
 EOF
-make_commit "nahom" "feat(utils): add throttle utility"
+make_commit "nahom" "feat(utils): add throttle utility" 9
 
 # mule - Update utils index
 cat > packages/utils/src/index.ts << 'EOF'
@@ -277,7 +283,7 @@ export { storage } from "./storage";
 export { debounce } from "./debounce";
 export { throttle } from "./throttle";
 EOF
-make_commit "mule" "chore(utils): update exports with new utilities"
+make_commit "mule" "chore(utils): update exports with new utilities" 8
 
 # abudi - Add utils documentation
 cat > packages/utils/README.md << 'EOF'
@@ -293,7 +299,7 @@ Shared utility functions for the monorepo.
 - Storage utilities
 - Debounce and throttle functions
 EOF
-make_commit "abudi" "docs(utils): add package documentation"
+make_commit "abudi" "docs(utils): add package documentation" 7
 
 # Commit 25-36: Retail Payments package
 
