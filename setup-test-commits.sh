@@ -364,7 +364,7 @@ export const TransactionDetails = ({ transaction }: { transaction: any }) => {
   );
 };
 EOF
-make_commit "mule" "feat(retail-payments): add TransactionDetails component"
+make_commit "mule" "feat(retail-payments): add TransactionDetails component" 3
 
 # abudi - Add AccountBalance component
 cat > packages/retail-payments/src/AccountBalance.tsx << 'EOF'
@@ -378,7 +378,7 @@ export const AccountBalance = ({ balance, available }: { balance: number; availa
   );
 };
 EOF
-make_commit "abudi" "feat(retail-payments): add AccountBalance component"
+make_commit "abudi" "feat(retail-payments): add AccountBalance component" 2
 
 # rich - Add TransactionSearch component
 cat > packages/retail-payments/src/TransactionSearch.tsx << 'EOF'
@@ -396,7 +396,7 @@ export const TransactionSearch = ({ onSearch }: { onSearch: (query: string) => v
   );
 };
 EOF
-make_commit "rich" "feat(retail-payments): add TransactionSearch component"
+make_commit "rich" "feat(retail-payments): add TransactionSearch component" 1
 
 # sirbenhelen - Add QuickTransfer component
 cat > packages/retail-payments/src/QuickTransfer.tsx << 'EOF'
@@ -413,7 +413,7 @@ export const QuickTransfer = ({ onTransfer }: { onTransfer: (amount: number) => 
   );
 };
 EOF
-make_commit "sirbenhelen" "feat(retail-payments): add QuickTransfer component"
+make_commit "sirbenhelen" "feat(retail-payments): add QuickTransfer component" 30
 
 # nahom - Add RecurringPayment component
 cat > packages/retail-payments/src/RecurringPayment.tsx << 'EOF'
@@ -429,7 +429,7 @@ export const RecurringPayment = ({ payment }: { payment: any }) => {
   );
 };
 EOF
-make_commit "nahom" "feat(retail-payments): add RecurringPayment component"
+make_commit "nahom" "feat(retail-payments): add RecurringPayment component" 29
 
 # mule - Add SpendingChart component
 cat > packages/retail-payments/src/SpendingChart.tsx << 'EOF'
@@ -452,7 +452,7 @@ export const SpendingChart = ({ data }: { data: any[] }) => {
   );
 };
 EOF
-make_commit "mule" "feat(retail-payments): add SpendingChart component"
+make_commit "mule" "feat(retail-payments): add SpendingChart component" 28
 
 # abudi - Add BillPayment component
 cat > packages/retail-payments/src/BillPayment.tsx << 'EOF'
@@ -473,7 +473,7 @@ export const BillPayment = ({ bill }: { bill: any }) => {
   );
 };
 EOF
-make_commit "abudi" "feat(retail-payments): add BillPayment component"
+make_commit "abudi" "feat(retail-payments): add BillPayment component" 27
 
 # rich - Update retail-payments index
 cat > packages/retail-payments/src/index.tsx << 'EOF'
@@ -489,7 +489,7 @@ export { RecurringPayment } from "./RecurringPayment";
 export { SpendingChart } from "./SpendingChart";
 export { BillPayment } from "./BillPayment";
 EOF
-make_commit "rich" "chore(retail-payments): update exports"
+make_commit "rich" "chore(retail-payments): update exports" 26
 
 # sirbenhelen - Add retail-payments README
 cat > packages/retail-payments/README.md << 'EOF'
@@ -505,7 +505,7 @@ Components for consumer banking payment features.
 - Bill payments
 - Spending analytics
 EOF
-make_commit "sirbenhelen" "docs(retail-payments): add package documentation"
+make_commit "sirbenhelen" "docs(retail-payments): add package documentation" 25
 
 # Commit 37-48: Client 360 package
 
@@ -527,7 +527,7 @@ export const ClientProfile = ({ client }: { client: any }) => {
   );
 };
 EOF
-make_commit "nahom" "feat(client-360): add ClientProfile component"
+make_commit "nahom" "feat(client-360): add ClientProfile component" 24
 
 # mule - Add PortfolioSummary component
 cat > packages/client-360/src/PortfolioSummary.tsx << 'EOF'
@@ -550,7 +550,7 @@ export const PortfolioSummary = ({ portfolio }: { portfolio: any }) => {
   );
 };
 EOF
-make_commit "mule" "feat(client-360): add PortfolioSummary component"
+make_commit "mule" "feat(client-360): add PortfolioSummary component" 23
 
 # abudi - Add AccountList component
 cat > packages/client-360/src/AccountList.tsx << 'EOF'
@@ -575,7 +575,7 @@ export const AccountList = ({ accounts }: { accounts: any[] }) => {
   );
 };
 EOF
-make_commit "abudi" "feat(client-360): add AccountList component"
+make_commit "abudi" "feat(client-360): add AccountList component" 22
 
 # rich - Add RecentActivity component
 cat > packages/client-360/src/RecentActivity.tsx << 'EOF'
@@ -598,7 +598,7 @@ export const RecentActivity = ({ activities }: { activities: any[] }) => {
   );
 };
 EOF
-make_commit "rich" "feat(client-360): add RecentActivity component"
+make_commit "rich" "feat(client-360): add RecentActivity component" 21
 
 # sirbenhelen - Add GoalsTracker component
 cat > packages/client-360/src/GoalsTracker.tsx << 'EOF'
@@ -623,7 +623,7 @@ export const GoalsTracker = ({ goals }: { goals: any[] }) => {
   );
 };
 EOF
-make_commit "sirbenhelen" "feat(client-360): add GoalsTracker component"
+make_commit "sirbenhelen" "feat(client-360): add GoalsTracker component" 20
 
 # nahom - Add RiskAssessment component
 cat > packages/client-360/src/RiskAssessment.tsx << 'EOF'
@@ -649,7 +649,7 @@ export const RiskAssessment = ({ assessment }: { assessment: any }) => {
   );
 };
 EOF
-make_commit "nahom" "feat(client-360): add RiskAssessment component"
+make_commit "nahom" "feat(client-360): add RiskAssessment component" 19
 
 # mule - Add DocumentsList component
 cat > packages/client-360/src/DocumentsList.tsx << 'EOF'
@@ -675,7 +675,7 @@ export const DocumentsList = ({ documents }: { documents: any[] }) => {
   );
 };
 EOF
-make_commit "mule" "feat(client-360): add DocumentsList component"
+make_commit "mule" "feat(client-360): add DocumentsList component" 18
 
 # abudi - Add ContactInfo component
 cat > packages/client-360/src/ContactInfo.tsx << 'EOF'
@@ -693,7 +693,7 @@ export const ContactInfo = ({ contact }: { contact: any }) => {
   );
 };
 EOF
-make_commit "abudi" "feat(client-360): add ContactInfo component"
+make_commit "abudi" "feat(client-360): add ContactInfo component" 17
 
 # rich - Add NotesTimeline component
 cat > packages/client-360/src/NotesTimeline.tsx << 'EOF'
@@ -713,7 +713,7 @@ export const NotesTimeline = ({ notes }: { notes: any[] }) => {
   );
 };
 EOF
-make_commit "rich" "feat(client-360): add NotesTimeline component"
+make_commit "rich" "feat(client-360): add NotesTimeline component" 16
 
 # sirbenhelen - Add AssetAllocation component
 cat > packages/client-360/src/AssetAllocation.tsx << 'EOF'
@@ -738,7 +738,7 @@ export const AssetAllocation = ({ allocation }: { allocation: any[] }) => {
   );
 };
 EOF
-make_commit "sirbenhelen" "feat(client-360): add AssetAllocation component"
+make_commit "sirbenhelen" "feat(client-360): add AssetAllocation component" 15
 
 # nahom - Update client-360 index
 cat > packages/client-360/src/index.tsx << 'EOF'
@@ -754,7 +754,7 @@ export { ContactInfo } from "./ContactInfo";
 export { NotesTimeline } from "./NotesTimeline";
 export { AssetAllocation } from "./AssetAllocation";
 EOF
-make_commit "nahom" "chore(client-360): update exports"
+make_commit "nahom" "chore(client-360): update exports" 14
 
 # mule - Add client-360 README
 cat > packages/client-360/README.md << 'EOF'
@@ -769,7 +769,7 @@ Comprehensive client view components for advisor workbench.
 - Goals tracking and risk assessment
 - Documents and advisor notes
 EOF
-make_commit "mule" "docs(client-360): add package documentation"
+make_commit "mule" "docs(client-360): add package documentation" 13
 
 # Commit 49-60: Investigations Queue package
 
@@ -785,7 +785,7 @@ export const CaseStatusBadge = ({ status }: { status: string }) => {
   return <span className={`px-3 py-1 rounded-full text-sm font-medium ${colors[status as keyof typeof colors]}`}>{status}</span>;
 };
 EOF
-make_commit "abudi" "feat(investigations-queue): add CaseStatusBadge component"
+make_commit "abudi" "feat(investigations-queue): add CaseStatusBadge component" 12
 
 # rich - Add FraudScoreIndicator component
 cat > packages/investigations-queue/src/FraudScoreIndicator.tsx << 'EOF'
@@ -803,7 +803,7 @@ export const FraudScoreIndicator = ({ score }: { score: number }) => {
   );
 };
 EOF
-make_commit "rich" "feat(investigations-queue): add FraudScoreIndicator component"
+make_commit "rich" "feat(investigations-queue): add FraudScoreIndicator component" 11
 
 # sirbenhelen - Add CaseTimeline component
 cat > packages/investigations-queue/src/CaseTimeline.tsx << 'EOF'
@@ -824,7 +824,7 @@ export const CaseTimeline = ({ events }: { events: any[] }) => {
   );
 };
 EOF
-make_commit "sirbenhelen" "feat(investigations-queue): add CaseTimeline component"
+make_commit "sirbenhelen" "feat(investigations-queue): add CaseTimeline component" 10
 
 # nahom - Add InvestigatorAssignment component
 cat > packages/investigations-queue/src/InvestigatorAssignment.tsx << 'EOF'
@@ -849,7 +849,7 @@ export const InvestigatorAssignment = ({ investigator, onAssign }: { investigato
   );
 };
 EOF
-make_commit "nahom" "feat(investigations-queue): add InvestigatorAssignment component"
+make_commit "nahom" "feat(investigations-queue): add InvestigatorAssignment component" 9
 
 # mule - Add AlertRuleCard component
 cat > packages/investigations-queue/src/AlertRuleCard.tsx << 'EOF'
@@ -871,7 +871,7 @@ export const AlertRuleCard = ({ rule }: { rule: any }) => {
   );
 };
 EOF
-make_commit "mule" "feat(investigations-queue): add AlertRuleCard component"
+make_commit "mule" "feat(investigations-queue): add AlertRuleCard component" 8
 
 # abudi - Add TransactionPatternAnalysis component
 cat > packages/investigations-queue/src/TransactionPatternAnalysis.tsx << 'EOF'
@@ -892,7 +892,7 @@ export const TransactionPatternAnalysis = ({ patterns }: { patterns: any[] }) =>
   );
 };
 EOF
-make_commit "abudi" "feat(investigations-queue): add TransactionPatternAnalysis component"
+make_commit "abudi" "feat(investigations-queue): add TransactionPatternAnalysis component" 7
 
 # rich - Add CaseNotes component
 cat > packages/investigations-queue/src/CaseNotes.tsx << 'EOF'
@@ -915,7 +915,7 @@ export const CaseNotes = ({ notes, onAddNote }: { notes: any[]; onAddNote: (note
   );
 };
 EOF
-make_commit "rich" "feat(investigations-queue): add CaseNotes component"
+make_commit "rich" "feat(investigations-queue): add CaseNotes component" 6
 
 # sirbenhelen - Add EvidenceAttachments component
 cat > packages/investigations-queue/src/EvidenceAttachments.tsx << 'EOF'
@@ -940,7 +940,7 @@ export const EvidenceAttachments = ({ attachments }: { attachments: any[] }) => 
   );
 };
 EOF
-make_commit "sirbenhelen" "feat(investigations-queue): add EvidenceAttachments component"
+make_commit "sirbenhelen" "feat(investigations-queue): add EvidenceAttachments component" 5
 
 # nahom - Add CasePrioritySelector component
 cat > packages/investigations-queue/src/CasePrioritySelector.tsx << 'EOF'
@@ -967,7 +967,7 @@ export const CasePrioritySelector = ({ priority, onChange }: { priority: string;
   );
 };
 EOF
-make_commit "nahom" "feat(investigations-queue): add CasePrioritySelector component"
+make_commit "nahom" "feat(investigations-queue): add CasePrioritySelector component" 4
 
 # mule - Add RelatedCases component
 cat > packages/investigations-queue/src/RelatedCases.tsx << 'EOF'
@@ -990,7 +990,7 @@ export const RelatedCases = ({ cases }: { cases: any[] }) => {
   );
 };
 EOF
-make_commit "mule" "feat(investigations-queue): add RelatedCases component"
+make_commit "mule" "feat(investigations-queue): add RelatedCases component" 3
 
 # abudi - Update investigations-queue index
 cat > packages/investigations-queue/src/index.tsx << 'EOF'
@@ -1006,7 +1006,7 @@ export { EvidenceAttachments } from "./EvidenceAttachments";
 export { CasePrioritySelector } from "./CasePrioritySelector";
 export { RelatedCases } from "./RelatedCases";
 EOF
-make_commit "abudi" "chore(investigations-queue): update exports"
+make_commit "abudi" "chore(investigations-queue): update exports" 2
 
 # rich - Add investigations-queue README
 cat > packages/investigations-queue/README.md << 'EOF'
@@ -1024,7 +1024,7 @@ Fraud investigation and case management components.
 - Priority management
 - Related cases tracking
 EOF
-make_commit "rich" "docs(investigations-queue): add package documentation"
+make_commit "rich" "docs(investigations-queue): add package documentation" 1
 
 echo ""
 echo "✅ Test commit generation complete!"
