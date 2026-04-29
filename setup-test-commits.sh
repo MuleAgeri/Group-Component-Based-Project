@@ -314,7 +314,7 @@ export const PendingTransactionRow = ({ transaction }: { transaction: any }) => 
   );
 };
 EOF
-make_commit "rich" "feat(retail-payments): add PendingTransactionRow component"
+make_commit "rich" "feat(retail-payments): add PendingTransactionRow component" 6
 
 # sirbenhelen - Add TransactionFilter component
 cat > packages/retail-payments/src/TransactionFilter.tsx << 'EOF'
