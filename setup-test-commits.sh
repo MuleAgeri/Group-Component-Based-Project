@@ -328,7 +328,7 @@ export const TransactionFilter = ({ onFilter }: { onFilter: (filter: string) => 
   );
 };
 EOF
-make_commit "sirbenhelen" "feat(retail-payments): add TransactionFilter component"
+make_commit "sirbenhelen" "feat(retail-payments): add TransactionFilter component" 5
 
 # nahom - Add PaymentMethodCard component
 cat > packages/retail-payments/src/PaymentMethodCard.tsx << 'EOF'
@@ -346,7 +346,7 @@ export const PaymentMethodCard = ({ method }: { method: any }) => {
   );
 };
 EOF
-make_commit "nahom" "feat(retail-payments): add PaymentMethodCard component"
+make_commit "nahom" "feat(retail-payments): add PaymentMethodCard component" 4
 
 # mule - Add TransactionDetails component
 cat > packages/retail-payments/src/TransactionDetails.tsx << 'EOF'
