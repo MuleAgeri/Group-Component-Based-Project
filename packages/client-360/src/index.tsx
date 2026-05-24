@@ -1,4 +1,11 @@
-export {
-  AdvisorHouseholdSnapshot,
-  type AdvisorHouseholdSnapshotProps,
-} from "./AdvisorHouseholdSnapshot";
+export { AdvisorHouseholdSnapshot } from "./AdvisorHouseholdSnapshot";
+export { ClientProfile } from "./ClientProfile";
+export { PortfolioSummary } from "./PortfolioSummary";
+export { AccountList } from "./AccountList";
+export { RecentActivity } from "./RecentActivity";
+export { GoalsTracker } from "./GoalsTracker";
+export { RiskAssessment } from "./RiskAssessment";
+export { DocumentsList } from "./DocumentsList";
+export { ContactInfo } from "./ContactInfo";
+export { NotesTimeline } from "./NotesTimeline";
+export { AssetAllocation } from "./AssetAllocation";
